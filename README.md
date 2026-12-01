@@ -117,7 +117,17 @@ VPC `10.0.0.0/16`, Internet Gateway, public and private subnets in two Availabil
 │   ├── outputs.tf
 │   └── terraform.tfvars
 └── docs/
-    ├── screenshots/                      # evidence
+    ├── screenshots/                      # | # | Screenshot | Shows |
+|---|---|---|
+| 1a | ![](docs/screenshots/01a-state-bucket.png) | terraform.tfstate stored in the S3 bucket |
+| 1b | ![](docs/screenshots/01b-dynamodb-lock.png) | DynamoDB lock table with LockID key |
+| 2 | ![](docs/screenshots/02-github-secrets.png) | The three repository secrets (values hidden) |
+| 3 | ![](docs/screenshots/03-first-apply.png) | First pipeline run on main creating the infrastructure |
+| 4 | ![](docs/screenshots/04-pr-checks.png) | Pull Request with passing checks |
+| 4b | ![](docs/screenshots/04b-pr-fmt-fail.png) | Pipeline catching a formatting error and blocking the merge |
+| 5 | ![](docs/screenshots/05-pr-plan-comment.png) | Automated plan comment on the PR |
+| 6 | ![](docs/screenshots/06-merge-apply.png) | Apply job after merge |
+| 7 | ![](docs/screenshots/07-aws-subnets.png) | New subnet visible in AWS |
     └── pipeline-logs/                    # downloaded workflow logs
 ```
 
