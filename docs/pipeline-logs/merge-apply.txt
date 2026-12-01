@@ -1,0 +1,365 @@
+﻿2026-12-01T07:40:04.0344555Z Current runner version: '2.338.2'
+2026-12-01T07:40:04.0374130Z ##[group]Runner Image Provisioner
+2026-12-01T07:40:04.0375208Z Hosted Compute Agent
+2026-12-01T07:40:04.0376044Z Version: 20261111.635
+2026-12-01T07:40:04.0376854Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T07:40:04.0377963Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T07:40:04.0378861Z Worker ID: {72ad6479-6f6a-47e5-9cad-64d5755946c2}
+2026-12-01T07:40:04.0379758Z Region: eastus
+2026-12-01T07:40:04.0380566Z Cloud: Azure
+2026-12-01T07:40:04.0381451Z ##[endgroup]
+2026-12-01T07:40:04.0383356Z ##[group]Operating System
+2026-12-01T07:40:04.0384154Z Ubuntu
+2026-12-01T07:40:04.0385053Z 26.04.1
+2026-12-01T07:40:04.0385725Z LTS
+2026-12-01T07:40:04.0386482Z ##[endgroup]
+2026-12-01T07:40:04.0387232Z ##[group]Runner Image
+2026-12-01T07:40:04.0388017Z Image: ubuntu-26.04
+2026-12-01T07:40:04.0388783Z Version: 20261122.9.1
+2026-12-01T07:40:04.0390443Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-01T07:40:04.0392746Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-01T07:40:04.0394029Z ##[endgroup]
+2026-12-01T07:40:04.0395687Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T07:40:04.0397852Z Contents: read
+2026-12-01T07:40:04.0398673Z Metadata: read
+2026-12-01T07:40:04.0399366Z PullRequests: write
+2026-12-01T07:40:04.0400168Z ##[endgroup]
+2026-12-01T07:40:04.0403322Z Secret source: Actions
+2026-12-01T07:40:04.0404519Z Cache mode: write
+2026-12-01T07:40:04.0405684Z Prepare workflow directory
+2026-12-01T07:40:04.0862278Z Prepare all required actions
+2026-12-01T07:40:04.0901389Z Getting action download info
+2026-12-01T07:40:04.3527786Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-01T07:40:04.4369522Z Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+2026-12-01T07:40:04.5677741Z Download action repository 'hashicorp/setup-terraform@v3' (SHA:b9cd54a3c349d3f38e8881555d616ced269862dd)
+2026-12-01T07:40:04.7504707Z Complete job name: Terraform Apply (main only)
+2026-12-01T07:40:04.8239582Z ##[group]Run actions/checkout@v4
+2026-12-01T07:40:04.8240330Z with:
+2026-12-01T07:40:04.8240729Z   repository: jilbert08/Terraform-IaC-CICD
+2026-12-01T07:40:04.8244007Z   token: ***
+2026-12-01T07:40:04.8244386Z   ssh-strict: true
+2026-12-01T07:40:04.8244774Z   ssh-user: git
+2026-12-01T07:40:04.8245153Z   persist-credentials: true
+2026-12-01T07:40:04.8245563Z   clean: true
+2026-12-01T07:40:04.8245961Z   sparse-checkout-cone-mode: true
+2026-12-01T07:40:04.8246399Z   fetch-depth: 1
+2026-12-01T07:40:04.8246768Z   fetch-tags: false
+2026-12-01T07:40:04.8247148Z   show-progress: true
+2026-12-01T07:40:04.8247540Z   lfs: false
+2026-12-01T07:40:04.8247901Z   submodules: false
+2026-12-01T07:40:04.8248283Z   set-safe-directory: true
+2026-12-01T07:40:04.8248727Z   allow-unsafe-pr-checkout: false
+2026-12-01T07:40:04.8249350Z env:
+2026-12-01T07:40:04.8249721Z   AWS_REGION: ap-south-1
+2026-12-01T07:40:04.8250132Z   TF_IN_AUTOMATION: true
+2026-12-01T07:40:04.8250529Z ##[endgroup]
+2026-12-01T07:40:05.0394858Z Syncing repository: jilbert08/Terraform-IaC-CICD
+2026-12-01T07:40:05.0397618Z ##[group]Getting Git version info
+2026-12-01T07:40:05.0398912Z Working directory is '/home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD'
+2026-12-01T07:40:05.0400977Z [command]/usr/bin/git version
+2026-12-01T07:40:05.0406762Z git version 2.56.1
+2026-12-01T07:40:05.0428708Z ##[endgroup]
+2026-12-01T07:40:05.0443873Z Temporarily overriding HOME='/home/runner/work/_temp/ce67f017-1523-46bb-a6ca-3b4966ba3302' before making global git config changes
+2026-12-01T07:40:05.0446566Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T07:40:05.0449074Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD
+2026-12-01T07:40:05.0506744Z Deleting the contents of '/home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD'
+2026-12-01T07:40:05.0510574Z ##[group]Initializing the repository
+2026-12-01T07:40:05.0515152Z [command]/usr/bin/git init /home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD
+2026-12-01T07:40:05.0591593Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T07:40:05.0593527Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T07:40:05.0595270Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T07:40:05.0597688Z hint: call:
+2026-12-01T07:40:05.0602740Z hint:
+2026-12-01T07:40:05.0604082Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T07:40:05.0605289Z hint:
+2026-12-01T07:40:05.0606393Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T07:40:05.0607976Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T07:40:05.0609520Z hint:
+2026-12-01T07:40:05.0610483Z hint: 	git branch -m <name>
+2026-12-01T07:40:05.0612022Z hint:
+2026-12-01T07:40:05.0613225Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T07:40:05.0615024Z Initialized empty Git repository in /home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD/.git/
+2026-12-01T07:40:05.0618445Z [command]/usr/bin/git remote add origin https://github.com/jilbert08/Terraform-IaC-CICD
+2026-12-01T07:40:05.0673216Z ##[endgroup]
+2026-12-01T07:40:05.0674469Z ##[group]Disabling automatic garbage collection
+2026-12-01T07:40:05.0675548Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T07:40:05.0700156Z ##[endgroup]
+2026-12-01T07:40:05.0702139Z ##[group]Setting up auth
+2026-12-01T07:40:05.0706899Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T07:40:05.0750013Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T07:40:05.1241541Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T07:40:05.1290327Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T07:40:05.1564724Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T07:40:05.1598433Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T07:40:05.1839223Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T07:40:05.1875301Z ##[endgroup]
+2026-12-01T07:40:05.1876086Z ##[group]Fetching the repository
+2026-12-01T07:40:05.1882728Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +149179863796260431c5dd873835ee3d2ab824ff:refs/remotes/origin/main
+2026-12-01T07:40:05.4081631Z From https://github.com/jilbert08/Terraform-IaC-CICD
+2026-12-01T07:40:05.4091865Z  * [new ref]         149179863796260431c5dd873835ee3d2ab824ff -> origin/main
+2026-12-01T07:40:05.4094337Z ##[endgroup]
+2026-12-01T07:40:05.4095328Z ##[group]Determining the checkout info
+2026-12-01T07:40:05.4096546Z ##[endgroup]
+2026-12-01T07:40:05.4097212Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T07:40:05.4144578Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T07:40:05.4196113Z ##[group]Checking out the ref
+2026-12-01T07:40:05.4199132Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-01T07:40:05.4255400Z Switched to a new branch 'main'
+2026-12-01T07:40:05.4259489Z branch 'main' set up to track 'origin/main'.
+2026-12-01T07:40:05.4264236Z ##[endgroup]
+2026-12-01T07:40:05.4300179Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T07:40:05.4321207Z 149179863796260431c5dd873835ee3d2ab824ff
+2026-12-01T07:40:05.4694232Z ##[group]Run aws-actions/configure-aws-credentials@v4
+2026-12-01T07:40:05.4695040Z with:
+2026-12-01T07:40:05.4695612Z   aws-access-key-id: ***
+2026-12-01T07:40:05.4696436Z   aws-secret-access-key: ***
+2026-12-01T07:40:05.4697010Z   aws-region: ap-south-1
+2026-12-01T07:40:05.4697567Z   audience: sts.amazonaws.com
+2026-12-01T07:40:05.4698174Z   output-env-credentials: true
+2026-12-01T07:40:05.4698734Z env:
+2026-12-01T07:40:05.4699127Z   AWS_REGION: ap-south-1
+2026-12-01T07:40:05.4699671Z   TF_IN_AUTOMATION: true
+2026-12-01T07:40:05.4700177Z ##[endgroup]
+2026-12-01T07:40:06.3147831Z Proceeding with IAM user credentials
+2026-12-01T07:40:06.3334260Z ##[group]Run hashicorp/setup-terraform@v3
+2026-12-01T07:40:06.3335319Z with:
+2026-12-01T07:40:06.3336239Z   cli_config_credentials_hostname: app.terraform.io
+2026-12-01T07:40:06.3337374Z   terraform_version: latest
+2026-12-01T07:40:06.3338332Z   terraform_wrapper: true
+2026-12-01T07:40:06.3339221Z env:
+2026-12-01T07:40:06.3340035Z   AWS_REGION: ap-south-1
+2026-12-01T07:40:06.3341115Z   TF_IN_AUTOMATION: true
+2026-12-01T07:40:06.3342054Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:40:06.3343361Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:40:06.3344529Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:40:06.3345448Z ##[endgroup]
+2026-12-01T07:40:06.4510660Z (node:2201) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T07:40:06.4514069Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T07:40:06.6755250Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/85976a0a-31ca-40e8-993f-9f5e9256a131
+2026-12-01T07:40:07.3898976Z ##[group]Run terraform init -input=false -backend-config="bucket=***"
+2026-12-01T07:40:07.3899579Z [36;1mterraform init -input=false -backend-config="bucket=***"[0m
+2026-12-01T07:40:07.3934854Z shell: /usr/bin/bash -e {0}
+2026-12-01T07:40:07.3935104Z env:
+2026-12-01T07:40:07.3935294Z   AWS_REGION: ap-south-1
+2026-12-01T07:40:07.3935504Z   TF_IN_AUTOMATION: true
+2026-12-01T07:40:07.3935713Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:40:07.3936038Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:40:07.3936317Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:40:07.3936626Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/c8032ec2-9160-45e4-8246-43d64d3441bc
+2026-12-01T07:40:07.3936951Z ##[endgroup]
+2026-12-01T07:40:07.5939460Z [0m[1mInitializing the backend...[0m
+2026-12-01T07:40:09.1828534Z [0m[32m
+2026-12-01T07:40:09.1829401Z Successfully configured the backend "s3"! Terraform will automatically
+2026-12-01T07:40:09.1830407Z use this backend unless the backend configuration changes.[0m
+2026-12-01T07:40:09.1836451Z 
+2026-12-01T07:40:10.8023998Z [0m[1mInitializing provider plugins...[0m
+2026-12-01T07:40:10.8024955Z - Reusing version 5.100.0 of hashicorp/aws from the dependency lock file
+2026-12-01T07:40:10.8898177Z - Installing hashicorp/aws v5.100.0...
+2026-12-01T07:40:16.4001401Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+2026-12-01T07:40:16.4002207Z 
+2026-12-01T07:40:16.4002692Z Terraform has made some changes to the provider dependency selections recorded
+2026-12-01T07:40:16.4003678Z in the .terraform.lock.hcl file. Review those changes and commit them to your
+2026-12-01T07:40:16.4004633Z version control system if they represent changes you intended to make.
+2026-12-01T07:40:16.4005206Z 
+2026-12-01T07:40:16.4007831Z [33m╷[0m[0m
+2026-12-01T07:40:16.4008288Z [33m│[0m [0m[1m[33mWarning: [0m[0m[1mDeprecated Parameter[0m
+2026-12-01T07:40:16.4008631Z [33m│[0m [0m
+2026-12-01T07:40:16.4009072Z [33m│[0m [0m[0m  on backend.tf line 24, in terraform:
+2026-12-01T07:40:16.4009686Z [33m│[0m [0m  24:     dynamodb_table = [4m"terraform-state-lock"[0m[0m
+2026-12-01T07:40:16.4010292Z [33m│[0m [0m
+2026-12-01T07:40:16.4010930Z [33m│[0m [0mThe parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+2026-12-01T07:40:16.4011760Z [33m│[0m [0minstead.
+2026-12-01T07:40:16.4012038Z [33m╵[0m[0m
+2026-12-01T07:40:16.4012403Z [0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+2026-12-01T07:40:16.4165415Z ##[group]Run terraform plan -no-color -input=false -lock-timeout=120s -out=tfplan
+2026-12-01T07:40:16.4165907Z [36;1mterraform plan -no-color -input=false -lock-timeout=120s -out=tfplan[0m
+2026-12-01T07:40:16.4196615Z shell: /usr/bin/bash -e {0}
+2026-12-01T07:40:16.4196834Z env:
+2026-12-01T07:40:16.4197007Z   AWS_REGION: ap-south-1
+2026-12-01T07:40:16.4197217Z   TF_IN_AUTOMATION: true
+2026-12-01T07:40:16.4197412Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:40:16.4197749Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:40:16.4198032Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:40:16.4198341Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/c8032ec2-9160-45e4-8246-43d64d3441bc
+2026-12-01T07:40:16.4198663Z ##[endgroup]
+2026-12-01T07:40:17.9113930Z 
+2026-12-01T07:40:17.9114567Z Warning: Deprecated Parameter
+2026-12-01T07:40:17.9114852Z 
+2026-12-01T07:40:17.9115107Z The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+2026-12-01T07:40:17.9115617Z instead.
+2026-12-01T07:40:19.0987468Z Acquiring state lock. This may take a few moments...
+2026-12-01T07:40:22.9868729Z data.aws_availability_zones.available: Reading...
+2026-12-01T07:40:22.9891592Z aws_vpc.main: Refreshing state... [id=vpc-018c023ae768f79a4]
+2026-12-01T07:40:23.9395843Z data.aws_availability_zones.available: Read complete after 1s [id=ap-south-1]
+2026-12-01T07:40:25.7692868Z aws_internet_gateway.main: Refreshing state... [id=igw-0414d88cd5214450a]
+2026-12-01T07:40:25.7736779Z aws_default_security_group.default: Refreshing state... [id=sg-05eef0259f2d3daed]
+2026-12-01T07:40:25.7737542Z aws_subnet.public[0]: Refreshing state... [id=subnet-0eab312bfe7fd4cf7]
+2026-12-01T07:40:25.7738330Z aws_subnet.private[0]: Refreshing state... [id=subnet-04ae1b4d74fdec847]
+2026-12-01T07:40:25.7738933Z aws_subnet.private[1]: Refreshing state... [id=subnet-0f5e9a1546fa874ed]
+2026-12-01T07:40:25.7739572Z aws_subnet.public[1]: Refreshing state... [id=subnet-0f66ad4b2ca652b5b]
+2026-12-01T07:40:25.7740193Z aws_security_group.web: Refreshing state... [id=sg-05ab150d52e2ccada]
+2026-12-01T07:40:25.7740567Z aws_route_table.private: Refreshing state... [id=rtb-0b0670b5973325006]
+2026-12-01T07:40:26.0419016Z aws_route_table.public: Refreshing state... [id=rtb-0d225e4f50f459c96]
+2026-12-01T07:40:26.6778251Z aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0e24a3a4a47777e6b]
+2026-12-01T07:40:26.6779592Z aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0e63d0658e7df67ab]
+2026-12-01T07:40:26.7001622Z aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0b5af85ca418fedb1]
+2026-12-01T07:40:26.7012379Z aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-045b20db5c36affe2]
+2026-12-01T07:40:27.0929687Z 
+2026-12-01T07:40:27.0930455Z Terraform used the selected providers to generate the following execution
+2026-12-01T07:40:27.0931310Z plan. Resource actions are indicated with the following symbols:
+2026-12-01T07:40:27.0931737Z   + create
+2026-12-01T07:40:27.0931879Z 
+2026-12-01T07:40:27.0932034Z Terraform will perform the following actions:
+2026-12-01T07:40:27.0932302Z 
+2026-12-01T07:40:27.0932476Z   # aws_route_table_association.public[2] will be created
+2026-12-01T07:40:27.0932801Z   + resource "aws_route_table_association" "public" {
+2026-12-01T07:40:27.0933217Z       + id             = (known after apply)
+2026-12-01T07:40:27.0933516Z       + route_table_id = "rtb-0d225e4f50f459c96"
+2026-12-01T07:40:27.0933808Z       + subnet_id      = (known after apply)
+2026-12-01T07:40:27.0934160Z     }
+2026-12-01T07:40:27.0934331Z 
+2026-12-01T07:40:27.0934434Z   # aws_subnet.public[2] will be created
+2026-12-01T07:40:27.0934671Z   + resource "aws_subnet" "public" {
+2026-12-01T07:40:27.0934933Z       + arn                                            = (known after apply)
+2026-12-01T07:40:27.0935767Z       + assign_ipv6_address_on_creation                = false
+2026-12-01T07:40:27.0936090Z       + availability_zone                              = "ap-south-1c"
+2026-12-01T07:40:27.0936646Z       + availability_zone_id                           = (known after apply)
+2026-12-01T07:40:27.0936979Z       + cidr_block                                     = "10.0.3.0/24"
+2026-12-01T07:40:27.0937269Z       + enable_dns64                                   = false
+2026-12-01T07:40:27.0937557Z       + enable_resource_name_dns_a_record_on_launch    = false
+2026-12-01T07:40:27.0937851Z       + enable_resource_name_dns_aaaa_record_on_launch = false
+2026-12-01T07:40:27.0938131Z       + id                                             = (known after apply)
+2026-12-01T07:40:27.0938442Z       + ipv6_cidr_block_association_id                 = (known after apply)
+2026-12-01T07:40:27.0938753Z       + ipv6_native                                    = false
+2026-12-01T07:40:27.0939029Z       + map_public_ip_on_launch                        = true
+2026-12-01T07:40:27.0939327Z       + owner_id                                       = (known after apply)
+2026-12-01T07:40:27.0939668Z       + private_dns_hostname_type_on_launch            = (known after apply)
+2026-12-01T07:40:27.0939976Z       + tags                                           = {
+2026-12-01T07:40:27.0940232Z           + "Name" = "iac-cicd-dev-public-3"
+2026-12-01T07:40:27.0940469Z           + "Tier" = "public"
+2026-12-01T07:40:27.0940666Z         }
+2026-12-01T07:40:27.0941042Z       + tags_all                                       = {
+2026-12-01T07:40:27.0941343Z           + "Environment" = "dev"
+2026-12-01T07:40:27.0941560Z           + "ManagedBy"   = "Terraform"
+2026-12-01T07:40:27.0941797Z           + "Name"        = "iac-cicd-dev-public-3"
+2026-12-01T07:40:27.0942038Z           + "Project"     = "iac-cicd"
+2026-12-01T07:40:27.0942260Z           + "Tier"        = "public"
+2026-12-01T07:40:27.0942462Z         }
+2026-12-01T07:40:27.0942683Z       + vpc_id                                         = "vpc-018c023ae768f79a4"
+2026-12-01T07:40:27.0942955Z     }
+2026-12-01T07:40:27.0943047Z 
+2026-12-01T07:40:27.0943151Z Plan: 2 to add, 0 to change, 0 to destroy.
+2026-12-01T07:40:27.0943314Z 
+2026-12-01T07:40:27.0943388Z Changes to Outputs:
+2026-12-01T07:40:27.0943594Z   ~ availability_zones     = [
+2026-12-01T07:40:27.0943813Z         # (1 unchanged element hidden)
+2026-12-01T07:40:27.0944030Z         "ap-south-1b",
+2026-12-01T07:40:27.0944210Z       + "ap-south-1c",
+2026-12-01T07:40:27.0944387Z     ]
+2026-12-01T07:40:27.0944553Z   ~ public_subnet_ids      = [
+2026-12-01T07:40:27.0944751Z         # (1 unchanged element hidden)
+2026-12-01T07:40:27.0944977Z         "subnet-0f66ad4b2ca652b5b",
+2026-12-01T07:40:27.0945194Z       + (known after apply),
+2026-12-01T07:40:27.0945385Z     ]
+2026-12-01T07:40:27.4941180Z Releasing state lock. This may take a few moments...
+2026-12-01T07:40:27.6121034Z ##[group]Run terraform apply -no-color -input=false -lock-timeout=120s -auto-approve tfplan
+2026-12-01T07:40:27.6121605Z [36;1mterraform apply -no-color -input=false -lock-timeout=120s -auto-approve tfplan[0m
+2026-12-01T07:40:27.6151807Z shell: /usr/bin/bash -e {0}
+2026-12-01T07:40:27.6152029Z env:
+2026-12-01T07:40:27.6152212Z   AWS_REGION: ap-south-1
+2026-12-01T07:40:27.6152436Z   TF_IN_AUTOMATION: true
+2026-12-01T07:40:27.6152644Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:40:27.6152988Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:40:27.6153287Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:40:27.6153611Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/c8032ec2-9160-45e4-8246-43d64d3441bc
+2026-12-01T07:40:27.6153937Z ##[endgroup]
+2026-12-01T07:40:29.0160114Z 
+2026-12-01T07:40:29.0161102Z Warning: Deprecated Parameter
+2026-12-01T07:40:29.0161410Z 
+2026-12-01T07:40:29.0161693Z The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+2026-12-01T07:40:29.0162291Z instead.
+2026-12-01T07:40:30.1176328Z Acquiring state lock. This may take a few moments...
+2026-12-01T07:40:33.5119171Z aws_subnet.public[2]: Creating...
+2026-12-01T07:40:43.5123178Z aws_subnet.public[2]: Still creating... [00m10s elapsed]
+2026-12-01T07:40:45.9612041Z aws_subnet.public[2]: Creation complete after 12s [id=subnet-0079063ef2af7f9ef]
+2026-12-01T07:40:45.9631507Z aws_route_table_association.public[2]: Creating...
+2026-12-01T07:40:46.8335134Z aws_route_table_association.public[2]: Creation complete after 1s [id=rtbassoc-0906f618830061fb1]
+2026-12-01T07:40:48.5063551Z Releasing state lock. This may take a few moments...
+2026-12-01T07:40:48.5312318Z 
+2026-12-01T07:40:48.5314158Z Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+2026-12-01T07:40:48.5314504Z 
+2026-12-01T07:40:48.5314619Z Outputs:
+2026-12-01T07:40:48.5314761Z 
+2026-12-01T07:40:48.5314867Z availability_zones = [
+2026-12-01T07:40:48.5315209Z   "ap-south-1a",
+2026-12-01T07:40:48.5315464Z   "ap-south-1b",
+2026-12-01T07:40:48.5315805Z   "ap-south-1c",
+2026-12-01T07:40:48.5316053Z ]
+2026-12-01T07:40:48.5316392Z internet_gateway_id = "igw-0414d88cd5214450a"
+2026-12-01T07:40:48.5316904Z private_route_table_id = "rtb-0b0670b5973325006"
+2026-12-01T07:40:48.5317377Z private_subnet_ids = [
+2026-12-01T07:40:48.5317654Z   "subnet-04ae1b4d74fdec847",
+2026-12-01T07:40:48.5317930Z   "subnet-0f5e9a1546fa874ed",
+2026-12-01T07:40:48.5318169Z ]
+2026-12-01T07:40:48.5318415Z public_route_table_id = "rtb-0d225e4f50f459c96"
+2026-12-01T07:40:48.5318757Z public_subnet_ids = [
+2026-12-01T07:40:48.5319048Z   "subnet-0eab312bfe7fd4cf7",
+2026-12-01T07:40:48.5319500Z   "subnet-0f66ad4b2ca652b5b",
+2026-12-01T07:40:48.5319710Z   "subnet-0079063ef2af7f9ef",
+2026-12-01T07:40:48.5319897Z ]
+2026-12-01T07:40:48.5320171Z vpc_cidr = "10.0.0.0/16"
+2026-12-01T07:40:48.5320465Z vpc_id = "vpc-018c023ae768f79a4"
+2026-12-01T07:40:48.5321612Z web_security_group_id = "sg-05ab150d52e2ccada"
+2026-12-01T07:40:48.5528707Z ##[group]Run terraform output -no-color
+2026-12-01T07:40:48.5529019Z [36;1mterraform output -no-color[0m
+2026-12-01T07:40:48.5559641Z shell: /usr/bin/bash -e {0}
+2026-12-01T07:40:48.5559903Z env:
+2026-12-01T07:40:48.5560093Z   AWS_REGION: ap-south-1
+2026-12-01T07:40:48.5560301Z   TF_IN_AUTOMATION: true
+2026-12-01T07:40:48.5560509Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:40:48.5561388Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:40:48.5561701Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:40:48.5562032Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/c8032ec2-9160-45e4-8246-43d64d3441bc
+2026-12-01T07:40:48.5562366Z ##[endgroup]
+2026-12-01T07:40:52.3432705Z availability_zones = [
+2026-12-01T07:40:52.3433087Z   "ap-south-1a",
+2026-12-01T07:40:52.3433371Z   "ap-south-1b",
+2026-12-01T07:40:52.3433666Z   "ap-south-1c",
+2026-12-01T07:40:52.3433926Z ]
+2026-12-01T07:40:52.3434220Z internet_gateway_id = "igw-0414d88cd5214450a"
+2026-12-01T07:40:52.3434758Z private_route_table_id = "rtb-0b0670b5973325006"
+2026-12-01T07:40:52.3435119Z private_subnet_ids = [
+2026-12-01T07:40:52.3435410Z   "subnet-04ae1b4d74fdec847",
+2026-12-01T07:40:52.3435740Z   "subnet-0f5e9a1546fa874ed",
+2026-12-01T07:40:52.3436035Z ]
+2026-12-01T07:40:52.3436293Z public_route_table_id = "rtb-0d225e4f50f459c96"
+2026-12-01T07:40:52.3436690Z public_subnet_ids = [
+2026-12-01T07:40:52.3436983Z   "subnet-0eab312bfe7fd4cf7",
+2026-12-01T07:40:52.3437290Z   "subnet-0f66ad4b2ca652b5b",
+2026-12-01T07:40:52.3437595Z   "subnet-0079063ef2af7f9ef",
+2026-12-01T07:40:52.3437882Z ]
+2026-12-01T07:40:52.3438111Z vpc_cidr = "10.0.0.0/16"
+2026-12-01T07:40:52.3438408Z vpc_id = "vpc-018c023ae768f79a4"
+2026-12-01T07:40:52.3438775Z web_security_group_id = "sg-05ab150d52e2ccada"
+2026-12-01T07:40:52.3439039Z 
+2026-12-01T07:40:52.3439177Z Warning: Deprecated Parameter
+2026-12-01T07:40:52.3439387Z 
+2026-12-01T07:40:52.3439643Z The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+2026-12-01T07:40:52.3440123Z instead.
+2026-12-01T07:40:52.3663041Z Post job cleanup.
+2026-12-01T07:40:52.4655995Z Post job cleanup.
+2026-12-01T07:40:52.5446925Z [command]/usr/bin/git version
+2026-12-01T07:40:52.5492603Z git version 2.56.1
+2026-12-01T07:40:52.5528897Z Temporarily overriding HOME='/home/runner/work/_temp/8caa1556-d331-4534-9cb2-f4b4b0d3178c' before making global git config changes
+2026-12-01T07:40:52.5529664Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T07:40:52.5534234Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD
+2026-12-01T07:40:52.5579365Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T07:40:52.5617190Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T07:40:52.5920031Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T07:40:52.5949535Z http.https://github.com/.extraheader
+2026-12-01T07:40:52.5960074Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T07:40:52.6012170Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T07:40:52.6316081Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T07:40:52.6355975Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T07:40:52.6765728Z Cleaning up orphan processes
+2026-12-01T07:40:52.7143580Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, aws-actions/configure-aws-credentials@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
