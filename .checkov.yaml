@@ -12,3 +12,4 @@ skip-check:
   - CKV_AWS_260   # Web security group must allow HTTP (80) from the internet for a web server
   - CKV_AWS_382   # Outbound traffic to anywhere is needed for OS updates and package downloads
   - CKV2_AWS_5    # Web security group is prepared for future web servers, not attached yet
+  - CKV_AWS_394  # Subnets use the first AZs in the region by index; a new AZ is added at the end, so existing subnets never move

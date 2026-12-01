@@ -98,7 +98,7 @@ Checkov scans the Terraform code on every run. Fixed findings and documented exc
 | CKV_AWS_260 | HTTP 80 from the internet | Skipped – required for a web tier |
 | CKV_AWS_382 | Egress to anywhere | Skipped – needed for updates |
 | CKV2_AWS_5 | Security group not attached | Skipped – prepared for future web servers |
-
+| CKV_AWS_394 | Availability-zone data source not pinned | Skipped – subnets take the first AZs by index, so a new AZ does not move them |
 ## Infrastructure Deployed
 VPC `10.0.0.0/16`, Internet Gateway, public and private subnets in two Availability Zones, public and private route tables with associations, web security group, locked-down default security group – all free AWS resources.
 
