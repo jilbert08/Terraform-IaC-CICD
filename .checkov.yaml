@@ -1,0 +1,14 @@
+# ------------------------------------------------------------
+# Checkov - static security analysis of the Terraform code
+# Used by the "Security scan (Checkov)" step in .github/workflows/terraform-ci.yml
+# Every skipped check below is a deliberate design decision, explained on its line.
+# ------------------------------------------------------------
+framework:
+  - terraform
+compact: true
+skip-check:
+  - CKV2_AWS_11   # VPC flow logs: would create paid CloudWatch log storage; not needed for this lab
+  - CKV_AWS_130   # Public subnets must give instances a public IP (that is what makes them public)
+  - CKV_AWS_260   # Web security group must allow HTTP (80) from the internet for a web server
+  - CKV_AWS_382   # Outbound traffic to anywhere is needed for OS updates and package downloads
+  - CKV2_AWS_5    # Web security group is prepared for future web servers, not attached yet

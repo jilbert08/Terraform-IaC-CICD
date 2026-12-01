@@ -1,0 +1,176 @@
+name: Terraform CI/CD
+
+# Pull request to main -> format, validate, security scan, plan, comment on the PR
+# Push/merge to main   -> the same checks, then terraform apply
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - ".checkov.yaml"
+      - ".github/workflows/terraform-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - ".checkov.yaml"
+      - ".github/workflows/terraform-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# Never run two pipelines for the same branch at the same time
+concurrency:
+  group: terraform-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-south-1
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  # ----------------------------------------------------------
+  # Job 1: checks and plan (pull requests and pushes)
+  # ----------------------------------------------------------
+  checks-and-plan:
+    name: Format, Validate, Security Scan, Plan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform format check
+        id: fmt
+        run: terraform fmt -check -recursive -diff
+        continue-on-error: true
+
+      - name: Terraform init (S3 backend + DynamoDB lock)
+        id: init
+        run: terraform init -input=false -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}"
+
+      - name: Terraform validate
+        id: validate
+        run: terraform validate -no-color
+        continue-on-error: true
+
+      - name: Security scan (Checkov)
+        id: checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          config_file: .checkov.yaml
+          framework: terraform
+          output_format: cli
+          soft_fail: false
+        continue-on-error: true
+
+      - name: Terraform plan
+        id: plan
+        run: terraform plan -no-color -input=false -lock-timeout=120s -out=tfplan
+        continue-on-error: true
+
+      - name: Post results to the pull request
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          PLAN: ${{ steps.plan.outputs.stdout }}
+          FMT: ${{ steps.fmt.outcome }}
+          INIT: ${{ steps.init.outcome }}
+          VALIDATE: ${{ steps.validate.outcome }}
+          CHECKOV: ${{ steps.checkov.outcome }}
+          PLAN_OUTCOME: ${{ steps.plan.outcome }}
+        with:
+          script: |
+            const icon = (r) => (r === 'success' ? 'PASS' : 'FAIL');
+            let plan = process.env.PLAN || 'No plan output';
+            if (plan.length > 60000) {
+              plan = plan.substring(0, 60000) + '\n... (truncated, see the workflow log)';
+            }
+            const summary = plan.split('\n').find((l) => l.startsWith('Plan:') || l.startsWith('No changes.')) || 'see details';
+            const body = [
+              '## Terraform CI results',
+              '',
+              '| Stage | Result |',
+              '| --- | --- |',
+              `| Format (terraform fmt) | ${icon(process.env.FMT)} |`,
+              `| Init (S3 backend) | ${icon(process.env.INIT)} |`,
+              `| Validate | ${icon(process.env.VALIDATE)} |`,
+              `| Security scan (Checkov) | ${icon(process.env.CHECKOV)} |`,
+              `| Plan | ${icon(process.env.PLAN_OUTCOME)} |`,
+              '',
+              `**Plan summary:** \`${summary}\``,
+              '',
+              '<details><summary>Show full plan</summary>',
+              '',
+              '```terraform',
+              plan,
+              '```',
+              '',
+              '</details>',
+              '',
+              `Run by @${context.actor} - commit ${context.sha.substring(0, 7)} - apply runs automatically after merge to main.`,
+            ].join('\n');
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body,
+            });
+
+      - name: Stop if any check failed
+        if: steps.fmt.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.checkov.outcome == 'failure' || steps.plan.outcome == 'failure'
+        run: |
+          echo "fmt=${{ steps.fmt.outcome }} validate=${{ steps.validate.outcome }} checkov=${{ steps.checkov.outcome }} plan=${{ steps.plan.outcome }}"
+          exit 1
+
+  # ----------------------------------------------------------
+  # Job 2: apply - ONLY after code is merged/pushed to main
+  # ----------------------------------------------------------
+  apply:
+    name: Terraform Apply (main only)
+    needs: checks-and-plan
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform init (S3 backend + DynamoDB lock)
+        run: terraform init -input=false -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}"
+
+      - name: Terraform plan
+        run: terraform plan -no-color -input=false -lock-timeout=120s -out=tfplan
+
+      - name: Terraform apply
+        run: terraform apply -no-color -input=false -lock-timeout=120s -auto-approve tfplan
+
+      - name: Show outputs
+        run: terraform output -no-color
