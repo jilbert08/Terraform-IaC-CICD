@@ -1,0 +1,480 @@
+﻿2026-12-01T07:39:19.1637109Z Current runner version: '2.338.2'
+2026-12-01T07:39:19.1672007Z ##[group]Runner Image Provisioner
+2026-12-01T07:39:19.1673627Z Hosted Compute Agent
+2026-12-01T07:39:19.1674733Z Version: 20261111.635
+2026-12-01T07:39:19.1675891Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T07:39:19.1677500Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T07:39:19.1678987Z Worker ID: {30aafaf3-949b-4e3a-a176-53f3ca594a28}
+2026-12-01T07:39:19.1680492Z Region: eastus2
+2026-12-01T07:39:19.1681842Z Cloud: Azure
+2026-12-01T07:39:19.1682857Z ##[endgroup]
+2026-12-01T07:39:19.1685423Z ##[group]Operating System
+2026-12-01T07:39:19.1686567Z Ubuntu
+2026-12-01T07:39:19.1687636Z 26.04.1
+2026-12-01T07:39:19.1688579Z LTS
+2026-12-01T07:39:19.1689533Z ##[endgroup]
+2026-12-01T07:39:19.1690822Z ##[group]Runner Image
+2026-12-01T07:39:19.1692191Z Image: ubuntu-26.04
+2026-12-01T07:39:19.1693415Z Version: 20261122.9.1
+2026-12-01T07:39:19.1695718Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-01T07:39:19.1698724Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-01T07:39:19.1700565Z ##[endgroup]
+2026-12-01T07:39:19.1703051Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T07:39:19.1706161Z Contents: read
+2026-12-01T07:39:19.1707282Z Metadata: read
+2026-12-01T07:39:19.1708595Z PullRequests: write
+2026-12-01T07:39:19.1709780Z ##[endgroup]
+2026-12-01T07:39:19.1713566Z Secret source: Actions
+2026-12-01T07:39:19.1715215Z Cache mode: write
+2026-12-01T07:39:19.1716572Z Prepare workflow directory
+2026-12-01T07:39:19.2309231Z Prepare all required actions
+2026-12-01T07:39:19.2357731Z Getting action download info
+2026-12-01T07:39:19.5200152Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-01T07:39:19.6068974Z Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+2026-12-01T07:39:19.7565170Z Download action repository 'hashicorp/setup-terraform@v3' (SHA:b9cd54a3c349d3f38e8881555d616ced269862dd)
+2026-12-01T07:39:19.9013072Z Download action repository 'bridgecrewio/checkov-action@v12' (SHA:6af769058023f4615614ef5304e7c909e8937bda)
+2026-12-01T07:39:19.9812198Z Download action repository 'actions/github-script@v7' (SHA:f28e40c7f34bde8b3046d885e986cb6290c5673b)
+2026-12-01T07:39:20.2369125Z Complete job name: Format, Validate, Security Scan, Plan
+2026-12-01T07:39:20.2983153Z ##[group]Pull down action image 'ghcr.io/bridgecrewio/checkov:3.4.12'
+2026-12-01T07:39:20.3183481Z ##[command]/usr/bin/docker pull ghcr.io/bridgecrewio/checkov:3.4.12
+2026-12-01T07:39:20.6249975Z 3.4.12: Pulling from bridgecrewio/checkov
+2026-12-01T07:39:20.8221292Z ac4f3e55c849: Pulling fs layer
+2026-12-01T07:39:20.8223280Z 40748add9f4f: Pulling fs layer
+2026-12-01T07:39:20.8225738Z c92c6a3cb2a1: Pulling fs layer
+2026-12-01T07:39:20.8227781Z 7cb68d39cd28: Pulling fs layer
+2026-12-01T07:39:20.8229531Z 99424b58e925: Pulling fs layer
+2026-12-01T07:39:20.8230848Z b087ed9d4c1f: Pulling fs layer
+2026-12-01T07:39:20.8232736Z 03bf319e97a9: Pulling fs layer
+2026-12-01T07:39:20.8233901Z fdd62c5c37df: Pulling fs layer
+2026-12-01T07:39:20.8235388Z 53ce042633eb: Pulling fs layer
+2026-12-01T07:39:20.9157810Z bac23f600e75: Download complete
+2026-12-01T07:39:20.9160275Z 44136fa355b3: Already exists
+2026-12-01T07:39:20.9163821Z 7cb68d39cd28: Download complete
+2026-12-01T07:39:21.0180913Z ac4f3e55c849: Download complete
+2026-12-01T07:39:21.0184639Z c92c6a3cb2a1: Download complete
+2026-12-01T07:39:21.0187329Z fdd62c5c37df: Download complete
+2026-12-01T07:39:21.0206854Z 99424b58e925: Download complete
+2026-12-01T07:39:21.1178534Z 03bf319e97a9: Download complete
+2026-12-01T07:39:21.2157827Z 40748add9f4f: Download complete
+2026-12-01T07:39:21.5139515Z 53ce042633eb: Download complete
+2026-12-01T07:39:21.5146345Z b087ed9d4c1f: Download complete
+2026-12-01T07:39:22.0239657Z 40748add9f4f: Pull complete
+2026-12-01T07:39:22.1166866Z ac4f3e55c849: Pull complete
+2026-12-01T07:39:22.6169408Z 7cb68d39cd28: Pull complete
+2026-12-01T07:39:22.6210145Z 03bf319e97a9: Pull complete
+2026-12-01T07:39:23.9202929Z 53ce042633eb: Pull complete
+2026-12-01T07:39:26.9904020Z c92c6a3cb2a1: Pull complete
+2026-12-01T07:39:26.9914842Z fdd62c5c37df: Pull complete
+2026-12-01T07:39:26.9925735Z 99424b58e925: Pull complete
+2026-12-01T07:39:26.9940032Z b087ed9d4c1f: Pull complete
+2026-12-01T07:39:26.9941400Z Digest: sha256:a1953c4c33200d97bc71f740048cae5a5afa8a38fdd8f8fb82842e1e3071e3fb
+2026-12-01T07:39:26.9942726Z Status: Downloaded newer image for ghcr.io/bridgecrewio/checkov:3.4.12
+2026-12-01T07:39:26.9961335Z ghcr.io/bridgecrewio/checkov:3.4.12
+2026-12-01T07:39:27.0095864Z ##[endgroup]
+2026-12-01T07:39:27.0446495Z ##[group]Run actions/checkout@v4
+2026-12-01T07:39:27.0447159Z with:
+2026-12-01T07:39:27.0447477Z   repository: jilbert08/Terraform-IaC-CICD
+2026-12-01T07:39:27.0450012Z   token: ***
+2026-12-01T07:39:27.0450278Z   ssh-strict: true
+2026-12-01T07:39:27.0450546Z   ssh-user: git
+2026-12-01T07:39:27.0450827Z   persist-credentials: true
+2026-12-01T07:39:27.0451315Z   clean: true
+2026-12-01T07:39:27.0451591Z   sparse-checkout-cone-mode: true
+2026-12-01T07:39:27.0451900Z   fetch-depth: 1
+2026-12-01T07:39:27.0452161Z   fetch-tags: false
+2026-12-01T07:39:27.0452431Z   show-progress: true
+2026-12-01T07:39:27.0452707Z   lfs: false
+2026-12-01T07:39:27.0452968Z   submodules: false
+2026-12-01T07:39:27.0453232Z   set-safe-directory: true
+2026-12-01T07:39:27.0453539Z   allow-unsafe-pr-checkout: false
+2026-12-01T07:39:27.0454087Z env:
+2026-12-01T07:39:27.0454360Z   AWS_REGION: ap-south-1
+2026-12-01T07:39:27.0454648Z   TF_IN_AUTOMATION: true
+2026-12-01T07:39:27.0454925Z ##[endgroup]
+2026-12-01T07:39:27.3242638Z Syncing repository: jilbert08/Terraform-IaC-CICD
+2026-12-01T07:39:27.3244579Z ##[group]Getting Git version info
+2026-12-01T07:39:27.3245383Z Working directory is '/home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD'
+2026-12-01T07:39:27.3246471Z [command]/usr/bin/git version
+2026-12-01T07:39:27.3246928Z git version 2.56.1
+2026-12-01T07:39:27.3257797Z ##[endgroup]
+2026-12-01T07:39:27.3273379Z Temporarily overriding HOME='/home/runner/work/_temp/1510b025-fbe5-441f-ad2f-81e8b079a848' before making global git config changes
+2026-12-01T07:39:27.3274866Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T07:39:27.3280205Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD
+2026-12-01T07:39:27.3350138Z Deleting the contents of '/home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD'
+2026-12-01T07:39:27.3355153Z ##[group]Initializing the repository
+2026-12-01T07:39:27.3360077Z [command]/usr/bin/git init /home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD
+2026-12-01T07:39:27.3549031Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T07:39:27.3550096Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T07:39:27.3551454Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T07:39:27.3552281Z hint: call:
+2026-12-01T07:39:27.3552796Z hint:
+2026-12-01T07:39:27.3553461Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T07:39:27.3554079Z hint:
+2026-12-01T07:39:27.3554933Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T07:39:27.3555916Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T07:39:27.3556504Z hint:
+2026-12-01T07:39:27.3556997Z hint: 	git branch -m <name>
+2026-12-01T07:39:27.3557453Z hint:
+2026-12-01T07:39:27.3558072Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T07:39:27.3572147Z Initialized empty Git repository in /home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD/.git/
+2026-12-01T07:39:27.3584616Z [command]/usr/bin/git remote add origin https://github.com/jilbert08/Terraform-IaC-CICD
+2026-12-01T07:39:27.3662306Z ##[endgroup]
+2026-12-01T07:39:27.3663027Z ##[group]Disabling automatic garbage collection
+2026-12-01T07:39:27.3667174Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T07:39:27.3711416Z ##[endgroup]
+2026-12-01T07:39:27.3712066Z ##[group]Setting up auth
+2026-12-01T07:39:27.3718166Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T07:39:27.3752088Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T07:39:27.4222260Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T07:39:27.4253808Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T07:39:27.4526480Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T07:39:27.4560452Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T07:39:27.4829322Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T07:39:27.4867832Z ##[endgroup]
+2026-12-01T07:39:27.4868493Z ##[group]Fetching the repository
+2026-12-01T07:39:27.4877738Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +149179863796260431c5dd873835ee3d2ab824ff:refs/remotes/origin/main
+2026-12-01T07:39:27.7122600Z From https://github.com/jilbert08/Terraform-IaC-CICD
+2026-12-01T07:39:27.7123745Z  * [new ref]         149179863796260431c5dd873835ee3d2ab824ff -> origin/main
+2026-12-01T07:39:27.7133663Z ##[endgroup]
+2026-12-01T07:39:27.7134407Z ##[group]Determining the checkout info
+2026-12-01T07:39:27.7135268Z ##[endgroup]
+2026-12-01T07:39:27.7139164Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T07:39:27.7197951Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T07:39:27.7241878Z ##[group]Checking out the ref
+2026-12-01T07:39:27.7242704Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-01T07:39:27.7313923Z Switched to a new branch 'main'
+2026-12-01T07:39:27.7320310Z branch 'main' set up to track 'origin/main'.
+2026-12-01T07:39:27.7325402Z ##[endgroup]
+2026-12-01T07:39:27.7372686Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T07:39:27.7397862Z 149179863796260431c5dd873835ee3d2ab824ff
+2026-12-01T07:39:27.7652004Z ##[group]Run aws-actions/configure-aws-credentials@v4
+2026-12-01T07:39:27.7652387Z with:
+2026-12-01T07:39:27.7652755Z   aws-access-key-id: ***
+2026-12-01T07:39:27.7653117Z   aws-secret-access-key: ***
+2026-12-01T07:39:27.7653376Z   aws-region: ap-south-1
+2026-12-01T07:39:27.7653619Z   audience: sts.amazonaws.com
+2026-12-01T07:39:27.7653882Z   output-env-credentials: true
+2026-12-01T07:39:27.7654124Z env:
+2026-12-01T07:39:27.7654328Z   AWS_REGION: ap-south-1
+2026-12-01T07:39:27.7654566Z   TF_IN_AUTOMATION: true
+2026-12-01T07:39:27.7654786Z ##[endgroup]
+2026-12-01T07:39:28.7296202Z Proceeding with IAM user credentials
+2026-12-01T07:39:28.7419422Z ##[group]Run hashicorp/setup-terraform@v3
+2026-12-01T07:39:28.7419738Z with:
+2026-12-01T07:39:28.7419994Z   cli_config_credentials_hostname: app.terraform.io
+2026-12-01T07:39:28.7420318Z   terraform_version: latest
+2026-12-01T07:39:28.7420564Z   terraform_wrapper: true
+2026-12-01T07:39:28.7420799Z env:
+2026-12-01T07:39:28.7420991Z   AWS_REGION: ap-south-1
+2026-12-01T07:39:28.7421494Z   TF_IN_AUTOMATION: true
+2026-12-01T07:39:28.7421742Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:39:28.7422093Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:39:28.7422419Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:39:28.7422662Z ##[endgroup]
+2026-12-01T07:39:28.8812620Z (node:2571) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T07:39:28.8815029Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T07:39:29.2156481Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/d1975c5c-bc16-4be8-9701-252eb771e54b
+2026-12-01T07:39:30.0339367Z ##[group]Run terraform fmt -check -recursive -diff
+2026-12-01T07:39:30.0339837Z [36;1mterraform fmt -check -recursive -diff[0m
+2026-12-01T07:39:30.0378083Z shell: /usr/bin/bash -e {0}
+2026-12-01T07:39:30.0378350Z env:
+2026-12-01T07:39:30.0378566Z   AWS_REGION: ap-south-1
+2026-12-01T07:39:30.0378817Z   TF_IN_AUTOMATION: true
+2026-12-01T07:39:30.0379053Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:39:30.0379417Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:39:30.0379754Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:39:30.0380143Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/bb98726e-29f8-4b57-b07b-b33788969de7
+2026-12-01T07:39:30.0380564Z ##[endgroup]
+2026-12-01T07:39:30.3502997Z ##[group]Run terraform init -input=false -backend-config="bucket=***"
+2026-12-01T07:39:30.3503799Z [36;1mterraform init -input=false -backend-config="bucket=***"[0m
+2026-12-01T07:39:30.3540800Z shell: /usr/bin/bash -e {0}
+2026-12-01T07:39:30.3541268Z env:
+2026-12-01T07:39:30.3541496Z   AWS_REGION: ap-south-1
+2026-12-01T07:39:30.3541749Z   TF_IN_AUTOMATION: true
+2026-12-01T07:39:30.3541999Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:39:30.3542352Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:39:30.3542690Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:39:30.3543087Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/bb98726e-29f8-4b57-b07b-b33788969de7
+2026-12-01T07:39:30.3543521Z ##[endgroup]
+2026-12-01T07:39:30.4609210Z [0m[1mInitializing the backend...[0m
+2026-12-01T07:39:32.1522484Z [0m[32m
+2026-12-01T07:39:32.1523273Z Successfully configured the backend "s3"! Terraform will automatically
+2026-12-01T07:39:32.1524295Z use this backend unless the backend configuration changes.[0m
+2026-12-01T07:39:32.1527300Z 
+2026-12-01T07:39:33.8990647Z [0m[1mInitializing provider plugins...[0m
+2026-12-01T07:39:33.8991550Z - Reusing version 5.100.0 of hashicorp/aws from the dependency lock file
+2026-12-01T07:39:34.0421312Z - Installing hashicorp/aws v5.100.0...
+2026-12-01T07:39:40.4782150Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+2026-12-01T07:39:40.4782573Z 
+2026-12-01T07:39:40.4782930Z Terraform has made some changes to the provider dependency selections recorded
+2026-12-01T07:39:40.4783785Z in the .terraform.lock.hcl file. Review those changes and commit them to your
+2026-12-01T07:39:40.4784647Z version control system if they represent changes you intended to make.
+2026-12-01T07:39:40.4786823Z 
+2026-12-01T07:39:40.4789664Z [33m╷[0m[0m
+2026-12-01T07:39:40.4802372Z [33m│[0m [0m[1m[33mWarning: [0m[0m[1mDeprecated Parameter[0m
+2026-12-01T07:39:40.4803046Z [33m│[0m [0m
+2026-12-01T07:39:40.4803416Z [33m│[0m [0m[0m  on backend.tf line 24, in terraform:
+2026-12-01T07:39:40.4803999Z [33m│[0m [0m  24:     dynamodb_table = [4m"terraform-state-lock"[0m[0m
+2026-12-01T07:39:40.4804402Z [33m│[0m [0m
+2026-12-01T07:39:40.4804826Z [33m│[0m [0mThe parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+2026-12-01T07:39:40.4805321Z [33m│[0m [0minstead.
+2026-12-01T07:39:40.4805562Z [33m╵[0m[0m
+2026-12-01T07:39:40.4805918Z [0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+2026-12-01T07:39:40.4935870Z ##[group]Run terraform validate -no-color
+2026-12-01T07:39:40.4936236Z [36;1mterraform validate -no-color[0m
+2026-12-01T07:39:40.4968011Z shell: /usr/bin/bash -e {0}
+2026-12-01T07:39:40.4968261Z env:
+2026-12-01T07:39:40.4968462Z   AWS_REGION: ap-south-1
+2026-12-01T07:39:40.4968702Z   TF_IN_AUTOMATION: true
+2026-12-01T07:39:40.4968944Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:39:40.4969460Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:39:40.4969845Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:39:40.4970223Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/bb98726e-29f8-4b57-b07b-b33788969de7
+2026-12-01T07:39:40.4970823Z ##[endgroup]
+2026-12-01T07:39:42.6744755Z Success! The configuration is valid.
+2026-12-01T07:39:42.6745031Z 
+2026-12-01T07:39:42.7105948Z ##[group]Run bridgecrewio/checkov-action@v12
+2026-12-01T07:39:42.7106289Z with:
+2026-12-01T07:39:42.7106493Z   directory: terraform
+2026-12-01T07:39:42.7106727Z   config_file: .checkov.yaml
+2026-12-01T07:39:42.7106977Z   framework: terraform
+2026-12-01T07:39:42.7107192Z   output_format: cli
+2026-12-01T07:39:42.7107411Z   soft_fail: false
+2026-12-01T07:39:42.7107632Z   log_level: WARNING
+2026-12-01T07:39:42.7107841Z   container_user: 0
+2026-12-01T07:39:42.7108045Z env:
+2026-12-01T07:39:42.7108237Z   AWS_REGION: ap-south-1
+2026-12-01T07:39:42.7108474Z   TF_IN_AUTOMATION: true
+2026-12-01T07:39:42.7108708Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:39:42.7109119Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:39:42.7109468Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:39:42.7109856Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/bb98726e-29f8-4b57-b07b-b33788969de7
+2026-12-01T07:39:42.7110283Z ##[endgroup]
+2026-12-01T07:39:42.7260076Z ##[command]/usr/bin/docker run --name ghcriobridgecrewiocheckov3412_7a9f5f --label bce87b --workdir /github/workspace --rm -e "AWS_REGION" -e "TF_IN_AUTOMATION" -e "AWS_DEFAULT_REGION" -e "AWS_ACCESS_KEY_ID" -e "AWS_SECRET_ACCESS_KEY" -e "TERRAFORM_CLI_PATH" -e "INPUT_DIRECTORY" -e "INPUT_CONFIG_FILE" -e "INPUT_FRAMEWORK" -e "INPUT_OUTPUT_FORMAT" -e "INPUT_SOFT_FAIL" -e "INPUT_FILE" -e "INPUT_CHECK" -e "INPUT_SKIP_CHECK" -e "INPUT_COMPACT" -e "INPUT_QUIET" -e "INPUT_API-KEY" -e "INPUT_OUTPUT_BC_IDS" -e "INPUT_USE_ENFORCEMENT_RULES" -e "INPUT_SKIP_RESULTS_UPLOAD" -e "INPUT_SKIP_FRAMEWORK" -e "INPUT_EXTERNAL_CHECKS_DIRS" -e "INPUT_EXTERNAL_CHECKS_REPOS" -e "INPUT_OUTPUT_FILE_PATH" -e "INPUT_DOWNLOAD_EXTERNAL_MODULES" -e "INPUT_ENABLE_SECRETS_SCAN_ALL_FILES" -e "INPUT_LOG_LEVEL" -e "INPUT_BASELINE" -e "INPUT_SOFT_FAIL_ON" -e "INPUT_HARD_FAIL_ON" -e "INPUT_CONTAINER_USER" -e "INPUT_DOCKER_IMAGE" -e "INPUT_DOCKERFILE_PATH" -e "INPUT_VAR_FILE" -e "INPUT_GITHUB_PAT" -e "INPUT_TFC_TOKEN" -e "INPUT_TF_REGISTRY_TOKEN" -e "INPUT_CKV_VALIDATE_SECRETS" -e "INPUT_VCS_BASE_URL" -e "INPUT_VCS_USERNAME" -e "INPUT_VCS_TOKEN" -e "INPUT_BITBUCKET_TOKEN" -e "INPUT_BITBUCKET_APP_PASSWORD" -e "INPUT_BITBUCKET_USERNAME" -e "INPUT_REPO_ROOT_FOR_PLAN_ENRICHMENT" -e "INPUT_DEEP_ANALYSIS" -e "INPUT_POLICY_METADATA_FILTER" -e "INPUT_POLICY_METADATA_FILTER_EXCEPTION" -e "INPUT_SKIP_PATH" -e "INPUT_SKIP_CVE_PACKAGE" -e "INPUT_SKIP_DOWNLOAD" -e "INPUT_PRISMA-API-URL" -e "API_KEY_VARIABLE" -e "GITHUB_PAT" -e "TFC_TOKEN" -e "TF_REGISTRY_TOKEN" -e "VCS_USERNAME" -e "VCS_BASE_URL" -e "VCS_TOKEN" -e "BITBUCKET_TOKEN" -e "BITBUCKET_USERNAME" -e "BITBUCKET_APP_PASSWORD" -e "PRISMA_API_URL" -e "CKV_VALIDATE_SECRETS" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD":"/github/workspace" ghcr.io/bridgecrewio/checkov:3.4.12  "" "terraform" "" "" "" "" "false" "" "" "" "terraform" "" "" "" "cli" "" "" "" "WARNING" ".checkov.yaml" "" "" "" "" "" "" "" "" "" "" "" "" "" "--user 0"
+2026-12-01T07:39:44.6498990Z running checkov on directory: terraform
+2026-12-01T07:39:44.6528796Z BC_FROM_BRANCH=main
+2026-12-01T07:39:44.6529407Z BC_TO_BRANCH=
+2026-12-01T07:39:44.6546910Z BC_PR_ID=main
+2026-12-01T07:39:44.6547833Z BC_PR_URL=https://github.com/jilbert08/Terraform-IaC-CICD/pull/main
+2026-12-01T07:39:44.6548765Z BC_COMMIT_HASH=149179863796260431c5dd873835ee3d2ab824ff
+2026-12-01T07:39:44.6549639Z BC_COMMIT_URL=https://github.com/jilbert08/Terraform-IaC-CICD/commit/149179863796260431c5dd873835ee3d2ab824ff
+2026-12-01T07:39:44.6550369Z BC_AUTHOR_NAME=jilbert08
+2026-12-01T07:39:44.6550863Z BC_AUTHOR_URL=https://github.com/jilbert08
+2026-12-01T07:39:44.6551767Z BC_RUN_ID=5
+2026-12-01T07:39:44.6552391Z BC_RUN_URL=https://github.com/jilbert08/Terraform-IaC-CICD/actions/runs/46600119111
+2026-12-01T07:39:44.6553189Z BC_REPOSITORY_URL=https://github.com/jilbert08/Terraform-IaC-CICD
+2026-12-01T07:39:44.6556580Z checkov -d terraform --config-file .checkov.yaml --framework terraform --output cli
+2026-12-01T07:39:47.9141276Z 
+2026-12-01T07:39:47.9141894Z        _               _
+2026-12-01T07:39:47.9142347Z    ___| |__   ___  ___| | _______   __
+2026-12-01T07:39:47.9142761Z   / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+2026-12-01T07:39:47.9143204Z  | (__| | | |  __/ (__|   < (_) \ V /
+2026-12-01T07:39:47.9143608Z   \___|_| |_|\___|\___|_|\_\___/ \_/
+2026-12-01T07:39:47.9143875Z 
+2026-12-01T07:39:47.9144035Z By Prisma Cloud | version: 3.4.12 
+2026-12-01T07:39:47.9144344Z 
+2026-12-01T07:39:47.9144492Z terraform scan results:
+2026-12-01T07:39:47.9144748Z 
+2026-12-01T07:39:47.9144961Z Passed checks: 10, Failed checks: 0, Skipped checks: 0
+2026-12-01T07:39:47.9145333Z 
+2026-12-01T07:39:47.9152779Z Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+2026-12-01T07:39:47.9153342Z 	PASSED for resource: aws.default
+2026-12-01T07:39:47.9153647Z 	File: /main.tf:4-15
+2026-12-01T07:39:47.9154245Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5
+2026-12-01T07:39:47.9155081Z Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+2026-12-01T07:39:47.9155596Z 	PASSED for resource: aws_security_group.web
+2026-12-01T07:39:47.9155915Z 	File: /main.tf:122-162
+2026-12-01T07:39:47.9156555Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+2026-12-01T07:39:47.9157376Z Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+2026-12-01T07:39:47.9157836Z 	PASSED for resource: aws_security_group.web
+2026-12-01T07:39:47.9158125Z 	File: /main.tf:122-162
+2026-12-01T07:39:47.9159133Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports
+2026-12-01T07:39:47.9160791Z Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+2026-12-01T07:39:47.9161752Z 	PASSED for resource: aws_security_group.web
+2026-12-01T07:39:47.9162299Z 	File: /main.tf:122-162
+2026-12-01T07:39:47.9162884Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+2026-12-01T07:39:47.9163758Z Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+2026-12-01T07:39:47.9164225Z 	PASSED for resource: aws_security_group.web
+2026-12-01T07:39:47.9164522Z 	File: /main.tf:122-162
+2026-12-01T07:39:47.9165069Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+2026-12-01T07:39:47.9166268Z Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+2026-12-01T07:39:47.9166702Z 	PASSED for resource: aws_route_table.public
+2026-12-01T07:39:47.9166988Z 	File: /main.tf:82-93
+2026-12-01T07:39:47.9167770Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-nat-gateways-are-utilized-for-the-default-route
+2026-12-01T07:39:47.9169475Z Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+2026-12-01T07:39:47.9170259Z 	PASSED for resource: aws_route_table.private
+2026-12-01T07:39:47.9170642Z 	File: /main.tf:104-110
+2026-12-01T07:39:47.9171726Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-nat-gateways-are-utilized-for-the-default-route
+2026-12-01T07:39:47.9173636Z Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+2026-12-01T07:39:47.9174678Z 	PASSED for resource: aws_route_table.public
+2026-12-01T07:39:47.9175169Z 	File: /main.tf:82-93
+2026-12-01T07:39:47.9176958Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-route-table-with-vpc-peering-does-not-contain-routes-overly-permissive-to-all-traffic
+2026-12-01T07:39:47.9179288Z Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+2026-12-01T07:39:47.9180297Z 	PASSED for resource: aws_route_table.private
+2026-12-01T07:39:47.9180812Z 	File: /main.tf:104-110
+2026-12-01T07:39:47.9182747Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-route-table-with-vpc-peering-does-not-contain-routes-overly-permissive-to-all-traffic
+2026-12-01T07:39:47.9184880Z Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+2026-12-01T07:39:47.9185633Z 	PASSED for resource: aws_vpc.main
+2026-12-01T07:39:47.9186045Z 	File: /main.tf:25-33
+2026-12-01T07:39:47.9186916Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4
+2026-12-01T07:39:48.0323062Z ##[group]Run terraform plan -no-color -input=false -lock-timeout=120s -out=tfplan
+2026-12-01T07:39:48.0323722Z [36;1mterraform plan -no-color -input=false -lock-timeout=120s -out=tfplan[0m
+2026-12-01T07:39:48.0355351Z shell: /usr/bin/bash -e {0}
+2026-12-01T07:39:48.0355617Z env:
+2026-12-01T07:39:48.0355825Z   AWS_REGION: ap-south-1
+2026-12-01T07:39:48.0356070Z   TF_IN_AUTOMATION: true
+2026-12-01T07:39:48.0356318Z   AWS_DEFAULT_REGION: ap-south-1
+2026-12-01T07:39:48.0356665Z   AWS_ACCESS_KEY_ID: ***
+2026-12-01T07:39:48.0357014Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-01T07:39:48.0357400Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/bb98726e-29f8-4b57-b07b-b33788969de7
+2026-12-01T07:39:48.0370091Z   CHECKOV_RESULTS: 
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.12 
+
+terraform scan results:
+
+Passed checks: 10, Failed checks: 0, Skipped checks: 0
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /main.tf:4-15
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/secrets-policies/bc-aws-secrets-5
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.web
+	File: /main.tf:122-162
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.web
+	File: /main.tf:122-162
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.web
+	File: /main.tf:122-162
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.web
+	File: /main.tf:122-162
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: aws_route_table.public
+	File: /main.tf:82-93
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-nat-gateways-are-utilized-for-the-default-route
+Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
+	PASSED for resource: aws_route_table.private
+	File: /main.tf:104-110
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-nat-gateways-are-utilized-for-the-default-route
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: aws_route_table.public
+	File: /main.tf:82-93
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-route-table-with-vpc-peering-does-not-contain-routes-overly-permissive-to-all-traffic
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: aws_route_table.private
+	File: /main.tf:104-110
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-route-table-with-vpc-peering-does-not-contain-routes-overly-permissive-to-all-traffic
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	PASSED for resource: aws_vpc.main
+	File: /main.tf:25-33
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-4
+2026-12-01T07:39:48.0382806Z ##[endgroup]
+2026-12-01T07:39:49.6554179Z 
+2026-12-01T07:39:49.6554849Z Warning: Deprecated Parameter
+2026-12-01T07:39:49.6555184Z 
+2026-12-01T07:39:49.6555599Z The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+2026-12-01T07:39:49.6556305Z instead.
+2026-12-01T07:39:50.9225048Z Acquiring state lock. This may take a few moments...
+2026-12-01T07:39:55.0891840Z data.aws_availability_zones.available: Reading...
+2026-12-01T07:39:55.0896366Z aws_vpc.main: Refreshing state... [id=vpc-018c023ae768f79a4]
+2026-12-01T07:39:56.0205708Z data.aws_availability_zones.available: Read complete after 1s [id=ap-south-1]
+2026-12-01T07:39:57.6944285Z aws_default_security_group.default: Refreshing state... [id=sg-05eef0259f2d3daed]
+2026-12-01T07:39:57.6957464Z aws_internet_gateway.main: Refreshing state... [id=igw-0414d88cd5214450a]
+2026-12-01T07:39:57.6958978Z aws_route_table.private: Refreshing state... [id=rtb-0b0670b5973325006]
+2026-12-01T07:39:57.6962275Z aws_subnet.private[0]: Refreshing state... [id=subnet-04ae1b4d74fdec847]
+2026-12-01T07:39:57.6994069Z aws_security_group.web: Refreshing state... [id=sg-05ab150d52e2ccada]
+2026-12-01T07:39:57.6995187Z aws_subnet.public[0]: Refreshing state... [id=subnet-0eab312bfe7fd4cf7]
+2026-12-01T07:39:57.6996340Z aws_subnet.public[1]: Refreshing state... [id=subnet-0f66ad4b2ca652b5b]
+2026-12-01T07:39:57.6997206Z aws_subnet.private[1]: Refreshing state... [id=subnet-0f5e9a1546fa874ed]
+2026-12-01T07:39:57.9573403Z aws_route_table.public: Refreshing state... [id=rtb-0d225e4f50f459c96]
+2026-12-01T07:39:58.5876290Z aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0e63d0658e7df67ab]
+2026-12-01T07:39:58.5877919Z aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0e24a3a4a47777e6b]
+2026-12-01T07:39:58.6761578Z aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0b5af85ca418fedb1]
+2026-12-01T07:39:58.6762970Z aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-045b20db5c36affe2]
+2026-12-01T07:39:59.0974272Z 
+2026-12-01T07:39:59.0975206Z Terraform used the selected providers to generate the following execution
+2026-12-01T07:39:59.0976213Z plan. Resource actions are indicated with the following symbols:
+2026-12-01T07:39:59.0976930Z   + create
+2026-12-01T07:39:59.0977157Z 
+2026-12-01T07:39:59.0977392Z Terraform will perform the following actions:
+2026-12-01T07:39:59.0977771Z 
+2026-12-01T07:39:59.0978199Z   # aws_route_table_association.public[2] will be created
+2026-12-01T07:39:59.0978878Z   + resource "aws_route_table_association" "public" {
+2026-12-01T07:39:59.0979463Z       + id             = (known after apply)
+2026-12-01T07:39:59.0979955Z       + route_table_id = "rtb-0d225e4f50f459c96"
+2026-12-01T07:39:59.0980475Z       + subnet_id      = (known after apply)
+2026-12-01T07:39:59.0980881Z     }
+2026-12-01T07:39:59.0981017Z 
+2026-12-01T07:39:59.0981440Z   # aws_subnet.public[2] will be created
+2026-12-01T07:39:59.0981814Z   + resource "aws_subnet" "public" {
+2026-12-01T07:39:59.0982159Z       + arn                                            = (known after apply)
+2026-12-01T07:39:59.0982561Z       + assign_ipv6_address_on_creation                = false
+2026-12-01T07:39:59.0982968Z       + availability_zone                              = "ap-south-1c"
+2026-12-01T07:39:59.0983412Z       + availability_zone_id                           = (known after apply)
+2026-12-01T07:39:59.0983817Z       + cidr_block                                     = "10.0.3.0/24"
+2026-12-01T07:39:59.0984173Z       + enable_dns64                                   = false
+2026-12-01T07:39:59.0984544Z       + enable_resource_name_dns_a_record_on_launch    = false
+2026-12-01T07:39:59.0984911Z       + enable_resource_name_dns_aaaa_record_on_launch = false
+2026-12-01T07:39:59.0985270Z       + id                                             = (known after apply)
+2026-12-01T07:39:59.0986152Z       + ipv6_cidr_block_association_id                 = (known after apply)
+2026-12-01T07:39:59.0986579Z       + ipv6_native                                    = false
+2026-12-01T07:39:59.0986924Z       + map_public_ip_on_launch                        = true
+2026-12-01T07:39:59.0987294Z       + owner_id                                       = (known after apply)
+2026-12-01T07:39:59.0987714Z       + private_dns_hostname_type_on_launch            = (known after apply)
+2026-12-01T07:39:59.0988100Z       + tags                                           = {
+2026-12-01T07:39:59.0988420Z           + "Name" = "iac-cicd-dev-public-3"
+2026-12-01T07:39:59.0988702Z           + "Tier" = "public"
+2026-12-01T07:39:59.0988932Z         }
+2026-12-01T07:39:59.0989158Z       + tags_all                                       = {
+2026-12-01T07:39:59.0989454Z           + "Environment" = "dev"
+2026-12-01T07:39:59.0989714Z           + "ManagedBy"   = "Terraform"
+2026-12-01T07:39:59.0990024Z           + "Name"        = "iac-cicd-dev-public-3"
+2026-12-01T07:39:59.0990335Z           + "Project"     = "iac-cicd"
+2026-12-01T07:39:59.0990599Z           + "Tier"        = "public"
+2026-12-01T07:39:59.0990840Z         }
+2026-12-01T07:39:59.0991387Z       + vpc_id                                         = "vpc-018c023ae768f79a4"
+2026-12-01T07:39:59.0991731Z     }
+2026-12-01T07:39:59.0991839Z 
+2026-12-01T07:39:59.0991949Z Plan: 2 to add, 0 to change, 0 to destroy.
+2026-12-01T07:39:59.0992147Z 
+2026-12-01T07:39:59.0992238Z Changes to Outputs:
+2026-12-01T07:39:59.0992487Z   ~ availability_zones     = [
+2026-12-01T07:39:59.0992773Z         # (1 unchanged element hidden)
+2026-12-01T07:39:59.0993036Z         "ap-south-1b",
+2026-12-01T07:39:59.0993428Z       + "ap-south-1c",
+2026-12-01T07:39:59.0993636Z     ]
+2026-12-01T07:39:59.0993829Z   ~ public_subnet_ids      = [
+2026-12-01T07:39:59.0994084Z         # (1 unchanged element hidden)
+2026-12-01T07:39:59.0994355Z         "subnet-0f66ad4b2ca652b5b",
+2026-12-01T07:39:59.0994625Z       + (known after apply),
+2026-12-01T07:39:59.0994847Z     ]
+2026-12-01T07:39:59.4979916Z Releasing state lock. This may take a few moments...
+2026-12-01T07:39:59.6308863Z Post job cleanup.
+2026-12-01T07:39:59.7440565Z Post job cleanup.
+2026-12-01T07:39:59.8477300Z [command]/usr/bin/git version
+2026-12-01T07:39:59.8536041Z git version 2.56.1
+2026-12-01T07:39:59.8589550Z Temporarily overriding HOME='/home/runner/work/_temp/82909201-3589-4891-a424-222b9d1f65b8' before making global git config changes
+2026-12-01T07:39:59.8592908Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T07:39:59.8596803Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Terraform-IaC-CICD/Terraform-IaC-CICD
+2026-12-01T07:39:59.8649554Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T07:39:59.8699278Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T07:39:59.9136413Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T07:39:59.9202033Z http.https://github.com/.extraheader
+2026-12-01T07:39:59.9214907Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T07:39:59.9276236Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T07:39:59.9596425Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T07:39:59.9636159Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T07:40:00.0083254Z Cleaning up orphan processes
+2026-12-01T07:40:00.0468453Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, aws-actions/configure-aws-credentials@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
